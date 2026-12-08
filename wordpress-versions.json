@@ -399,7 +399,11 @@
     "version": "7.1.5",
     "hash": "sha256-vWcIrsWzJzic8E1cVZfrKz8oVgHHOei3iwLMQ3ZjnxM="
   },
-  "latest": "wordpress_7_1_5",
+  "wordpress_7_2_0": {
+    "version": "7.2",
+    "hash": "sha256-TC1d8zFi1yWmi+ME0yske6L6Jh/gIf7lXPYjnJhFJrM="
+  },
+  "latest": "wordpress_7_2_0",
   "prerelease": {
     "version": "7.2-RC3",
     "hash": "sha256-ZtMPweBXiGwbpv67/Jg/lAWGiLzTPQQJwu2NHn6Vz5o="
