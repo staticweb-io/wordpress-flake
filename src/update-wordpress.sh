@@ -66,6 +66,8 @@ fi
 echo "Updating WordPress installation in $WPDIR using source from $SRCDIR"
 
 TMPDIR=$(mktemp -d)
+# A copy of all of WordPress, which would otherwise pile up, one per run
+trap 'rm -rf "$TMPDIR"' EXIT
 
 cp -r "$SRCDIR"/wp-includes "$SRCDIR"/wp-admin "$SRCDIR"/wp-content "$SRCDIR"/*.* "$TMPDIR"
 chmod ug+w -R "$TMPDIR"
