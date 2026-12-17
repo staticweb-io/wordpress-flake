@@ -73,9 +73,13 @@ trap 'rm -rf "$TMPDIR"' EXIT
 cp -r "$SRCDIR"/wp-includes "$SRCDIR"/wp-admin "$SRCDIR"/wp-content "$SRCDIR"/*.* "$TMPDIR"
 chmod ug+w -R "$TMPDIR"
 
-set -o noclobber
-true > .maintenance
-set +o noclobber
+# WordPress is in maintenance mode only while $upgrading is under 10
+# minutes old. noclobber makes this fail if another update is running.
+if ! (set -o noclobber; echo "<?php \$upgrading = $(date +%s); ?>" > .maintenance); then
+  echo "Error: $WPDIR/.maintenance exists, so another update may be running." \
+    "If none is, remove it and try again." >&2
+  exit 1
+fi
 rm -rf wp-includes wp-admin
 
 cp -r "$TMPDIR"/* .
