@@ -1,6 +1,7 @@
 #! @bash@/bin/bash
 
 export PATH=/empty:@path@
+set -e
 
 usage() {
   cat <<EOF
