@@ -66,13 +66,6 @@ fi
 
 echo "Updating WordPress installation in $WPDIR using source from $SRCDIR"
 
-TMPDIR=$(mktemp -d)
-# A copy of all of WordPress, which would otherwise pile up, one per run
-trap 'rm -rf "$TMPDIR"' EXIT
-
-cp -r "$SRCDIR"/wp-includes "$SRCDIR"/wp-admin "$SRCDIR"/wp-content "$SRCDIR"/*.* "$TMPDIR"
-chmod ug+w -R "$TMPDIR"
-
 # WordPress is in maintenance mode only while $upgrading is under 10
 # minutes old. noclobber makes this fail if another update is running.
 if ! (set -o noclobber; echo "<?php \$upgrading = $(date +%s); ?>" > .maintenance); then
@@ -82,6 +75,8 @@ if ! (set -o noclobber; echo "<?php \$upgrading = $(date +%s); ?>" > .maintenanc
 fi
 rm -rf wp-includes wp-admin
 
-cp -r "$TMPDIR"/* .
+# The source is read-only, so don't copy its modes, which would block the
+# next update. Give the group write access, as WordPress may need it.
+(umask 002; cp -r --no-preserve=mode "$SRCDIR"/wp-includes "$SRCDIR"/wp-admin "$SRCDIR"/wp-content "$SRCDIR"/*.* .)
 
 rm .maintenance
